@@ -407,15 +407,17 @@ fill_circle(sc(508), sc(535), sc(3), (255, 180, 190), 0.8, soft=0.6)
 
 # ---------------------------------------------------------------- red knitted scarf
 
-# band across the neck
-fill_ellipse(sc(512), sc(606), sc(182), sc(44), SCARF)
-fill_ellipse(sc(512), sc(598), sc(182), sc(34), SCARF_LIGHT, alpha=0.5)
+# band across the neck: narrower, rounder wrap hugging the neck, with a
+# soft shadow underneath for cloth volume (not a flat wide disc)
+fill_ellipse(sc(512), sc(638), sc(140), sc(32), SCARF_DARK, alpha=0.35)
+fill_ellipse(sc(512), sc(606), sc(136), sc(54), SCARF)
+fill_ellipse(sc(512), sc(596), sc(136), sc(42), SCARF_LIGHT, alpha=0.5)
 # knit rows on the band
-for ky in (584, 600, 616, 630):
-    thick_line(sc(345), sc(ky), sc(679), sc(ky), sc(2.6), SCARF_DARK, 0.55)
+for ky in (578, 596, 614, 630):
+    thick_line(sc(388), sc(ky), sc(636), sc(ky), sc(2.6), SCARF_DARK, 0.55)
 # knit stitches: small V marks along the band
-for kx in range(360, 665, 22):
-    ky = 606 + 8 * math.sin((kx - 360) / 305.0 * math.pi)
+for kx in range(386, 640, 22):
+    ky = 606 + 10 * math.sin((kx - 386) / 254.0 * math.pi)
     thick_line(sc(kx), sc(ky - 5), sc(kx + 8), sc(ky + 5), sc(2.2),
                SCARF_DARK, 0.5)
     thick_line(sc(kx + 8), sc(ky + 5), sc(kx + 16), sc(ky - 5), sc(2.2),
